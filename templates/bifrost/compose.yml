@@ -1,0 +1,53 @@
+# Single Bifrost instance with its config and logs in SQLite under /app/data.
+# Before starting, it writes a config.json that turns on dashboard auth with the
+# admin credentials from the environment, so the instance is never left open.
+# File sections only seed the database (split mode): changes made in the
+# dashboard are kept across restarts.
+services:
+  bifrost:
+    image: docker.io/maximhq/bifrost:v2.7.0
+    restart: unless-stopped
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        cat > /app/data/config.json <<'JSON'
+        {
+          "$$schema": "https://www.getbifrost.ai/schema",
+          "encryption_key": "env.BIFROST_ENCRYPTION_KEY",
+          "setup_token": "env.BIFROST_SETUP_TOKEN",
+          "client": {
+            "enforce_auth_on_inference": true,
+            "bifrost_url": "env.BIFROST_URL",
+            "mcp_external_client_url": "env.BIFROST_URL"
+          },
+          "governance": {
+            "auth_config": {
+              "is_enabled": true,
+              "admin_username": "env.BIFROST_ADMIN_USERNAME",
+              "admin_password": "env.BIFROST_ADMIN_PASSWORD"
+            }
+          }
+        }
+        JSON
+        exec /app/docker-entrypoint.sh /app/main
+    expose:
+      - "8080"
+    environment:
+      BIFROST_ENCRYPTION_KEY: ${BIFROST_ENCRYPTION_KEY}
+      BIFROST_SETUP_TOKEN: ${BIFROST_SETUP_TOKEN}
+      BIFROST_ADMIN_USERNAME: ${BIFROST_ADMIN_USERNAME}
+      BIFROST_ADMIN_PASSWORD: ${BIFROST_ADMIN_PASSWORD}
+      BIFROST_URL: ${BIFROST_URL}
+      LOG_LEVEL: ${BIFROST_LOG_LEVEL}
+      GOMEMLIMIT: ${BIFROST_GOMEMLIMIT}
+    volumes:
+      - bifrost_data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+volumes:
+  bifrost_data:
