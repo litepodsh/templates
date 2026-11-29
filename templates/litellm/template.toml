@@ -1,0 +1,21 @@
+[template]
+id          = "litellm"
+name        = "LiteLLM Proxy"
+description = "OpenAI-compatible AI gateway for 100+ LLM providers, with virtual keys, budgets, spend tracking, fallbacks and an admin UI, on PostgreSQL."
+version     = "1.111.1"
+categories  = ["ai", "developer-tools"]
+tags        = ["llm", "ai-gateway", "openai", "proxy", "virtual-keys", "spend-tracking"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "https://raw.githubusercontent.com/BerriAI/litellm-docs/main/static/img/brand/litellm-favicon.svg"
+website     = "https://www.litellm.ai"
+docs        = "https://docs.litellm.ai/docs/simple_proxy"
+source      = "https://github.com/BerriAI/litellm"
+license     = "MIT"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 4000
+description = "OpenAI-compatible API and admin UI (/ui)"
+primary     = true

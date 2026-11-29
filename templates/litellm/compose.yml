@@ -1,0 +1,46 @@
+# Based on upstream litellm/deploy/compose/docker-compose.yml: the proxy plus a
+# PostgreSQL that stores models, virtual keys, teams and spend logs.
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.111.1
+    restart: unless-stopped
+    depends_on:
+      litellm-db:
+        condition: service_healthy
+    expose:
+      - "4000"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      LITELLM_SALT_KEY: ${LITELLM_SALT_KEY}
+      DATABASE_URL: postgresql://${LITELLM_DB_USER}:${LITELLM_DB_PASSWORD}@litellm-db:5432/${LITELLM_DB_NAME}
+      STORE_MODEL_IN_DB: ${LITELLM_STORE_MODEL_IN_DB}
+      UI_USERNAME: ${LITELLM_UI_USERNAME}
+      UI_PASSWORD: ${LITELLM_UI_PASSWORD}
+      PROXY_BASE_URL: ${LITELLM_PROXY_BASE_URL}
+      LITELLM_MODE: ${LITELLM_MODE}
+      LITELLM_LOG: ${LITELLM_LOG}
+    healthcheck:
+      # /health/liveliness needs no key; the image has python but no curl.
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  litellm-db:
+    image: docker.io/library/postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${LITELLM_DB_NAME}
+      POSTGRES_USER: ${LITELLM_DB_USER}
+      POSTGRES_PASSWORD: ${LITELLM_DB_PASSWORD}
+    volumes:
+      - litellm_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${LITELLM_DB_USER} -d ${LITELLM_DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  litellm_db_data:
