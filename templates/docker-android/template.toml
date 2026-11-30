@@ -1,0 +1,21 @@
+[template]
+id          = "docker-android"
+name        = "Docker-Android"
+description = "Android 14 emulator (KVM) in a container, shown in the browser through noVNC and reachable over ADB for testing and automation."
+version     = "3.9.1-p2"
+categories  = ["developer-tools", "ci-cd"]
+tags        = ["android", "emulator", "kvm", "adb", "appium", "novnc", "mobile", "testing"]
+platforms   = ["linux/amd64"]
+icon        = "https://raw.githubusercontent.com/budtmo/docker-android/master/images/logo_docker-android.png"
+website     = "https://github.com/budtmo/docker-android"
+docs        = "https://github.com/budtmo/docker-android/blob/master/documentations/CUSTOM_CONFIGURATIONS.md"
+source      = "https://github.com/budtmo/docker-android"
+license     = "Apache-2.0"
+
+[[ports]]
+container   = 6080
+description = "Web viewer (noVNC)"
+primary     = true
+
+[files]
+setup = "setup.md"

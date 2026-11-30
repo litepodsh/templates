@@ -1,0 +1,25 @@
+[template]
+id          = "traefik"
+name        = "Traefik"
+description = "Cloud-native reverse proxy and load balancer: round-robin, weighted and sticky load balancing with health checks, middlewares and a dashboard, configured from hot-reloaded files."
+version     = "3.8.0"
+categories  = ["networking", "developer-tools"]
+tags        = ["load-balancer", "reverse-proxy", "api-gateway", "traefik", "health-checks"]
+platforms   = []
+icon        = "https://github.com/traefik.png"
+website     = "https://traefik.io/traefik/"
+docs        = "https://doc.traefik.io/traefik/"
+source      = "https://github.com/traefik/traefik"
+license     = "MIT"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 8080
+description = "Dashboard (read-only, basic auth)"
+primary     = true
+
+[[ports]]
+container   = 80
+description = "Proxy — your routes are served here"

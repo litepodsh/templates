@@ -1,0 +1,28 @@
+# Zoraxy: reverse proxy + load balancer managed from a web UI.
+#
+# LitePod's Caddy terminates TLS, so Zoraxy only needs plain HTTP: the proxy
+# listens on :80 and the management UI on :8000. Its own ACME, the Docker
+# socket and ZeroTier are left out (LitePod refuses bind mounts and devices).
+services:
+  zoraxy:
+    image: docker.io/zoraxydocker/zoraxy:v3.3.5
+    restart: unless-stopped
+    expose:
+      - "80"
+      - "8000"
+    environment:
+      PORT: "8000"
+      TZ: ${ZORAXY_TZ}
+      FASTGEOIP: ${ZORAXY_FASTGEOIP}
+      MDNS: "false"
+      ZEROTIER: "false"
+      NOAUTH: "false"
+      ENABLELOG: ${ZORAXY_ENABLELOG}
+      AUTORENEW: ${ZORAXY_AUTORENEW}
+    volumes:
+      - zoraxy_config:/opt/zoraxy/config
+      - zoraxy_plugins:/opt/zoraxy/plugin
+
+volumes:
+  zoraxy_config:
+  zoraxy_plugins:

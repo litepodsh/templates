@@ -1,0 +1,50 @@
+services:
+  docker-android:
+    image: docker.io/budtmo/docker-android:emulator_14.0_v3.9.1-p2
+    restart: unless-stopped
+    # The emulator is a QEMU/KVM guest: the host must expose /dev/kvm and the
+    # (rootless) Podman user must be able to open it. See setup.md.
+    devices:
+      - /dev/kvm
+    # On start the image runs `sudo chown 1300:1301 /dev/kvm`. Rootless Podman can't
+    # chown a host device, so the emulator never starts. Skip the chown when the
+    # device is already writable (the udev rule in setup.md makes it so).
+    entrypoint:
+      - sh
+      - -c
+      - >-
+        sed -i 's|f"sudo chown 1300:1301 {kvm_path}"|f"test -w {kvm_path} \|\| sudo chown 1300:1301 {kvm_path}"|'
+        "$$APP_PATH/cli/src/device/emulator.py"
+        && exec "$$APP_PATH/mixins/scripts/run.sh"
+    environment:
+      EMULATOR_DEVICE: ${EMULATOR_DEVICE}
+      EMULATOR_DATA_PARTITION: ${EMULATOR_DATA_PARTITION}
+      EMULATOR_ADDITIONAL_ARGS: ${EMULATOR_ADDITIONAL_ARGS}
+      EMULATOR_NO_SKIN: ${EMULATOR_NO_SKIN}
+      SCREEN_WIDTH: ${SCREEN_WIDTH}
+      SCREEN_HEIGHT: ${SCREEN_HEIGHT}
+      WEB_VNC: "true"
+      VNC_PASSWORD: ${VNC_PASSWORD}
+      USER_BEHAVIOR_ANALYTICS: ${USER_BEHAVIOR_ANALYTICS}
+    expose:
+      - "6080"
+    # ADB has no authentication on this image: published on the server's loopback
+    # only. Reach it through an SSH tunnel (setup.md).
+    ports:
+      - "127.0.0.1:${ADB_PORT}:5555"
+    # Only the device state is persisted. Mounting the whole home would freeze the
+    # image's scripts in the volume and break image updates.
+    volumes:
+      - docker_android_avd:/home/androidusr/emulator
+      - docker_android_adb:/home/androidusr/.android
+    stop_grace_period: 30s
+    # Hard cap for the whole container (emulator RAM + QEMU + X/VNC). If the server
+    # runs short, only the emulator is killed instead of the server swapping.
+    deploy:
+      resources:
+        limits:
+          memory: ${CONTAINER_MEMORY_LIMIT}
+
+volumes:
+  docker_android_avd:
+  docker_android_adb:

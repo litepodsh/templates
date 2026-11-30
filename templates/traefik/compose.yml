@@ -1,0 +1,112 @@
+# Traefik as an internal gateway / load balancer behind LitePod's Caddy.
+#
+# LitePod refuses bind mounts, so the Docker/Podman provider (which reads
+# labels through the container socket) is not available. Routes come from the
+# FILE provider instead: every *.yml in the `traefik_dynamic` volume is watched
+# and hot-reloaded. Edit `routes.yml` from LitePod's volume browser.
+#
+# `_dashboard.yml` is rewritten on every start: it puts the read-only dashboard
+# on :8080 behind basic auth (bcrypt hash computed by Traefik's own template
+# engine from TRAEFIK_DASHBOARD_USER / TRAEFIK_DASHBOARD_PASSWORD).
+services:
+  traefik:
+    image: docker.io/library/traefik:v3.8.0
+    restart: unless-stopped
+    expose:
+      - "80"
+      - "8080"
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        set -e
+        dir=/etc/traefik/dynamic
+        mkdir -p "$$dir"
+        cat > "$$dir/_dashboard.yml" <<'YAML'
+        # Managed by the template and rewritten on every start. Edit routes.yml instead.
+        http:
+          routers:
+            traefik-dashboard:
+              entryPoints: [dashboard]
+              rule: PathPrefix(`/`)
+              service: api@internal
+              middlewares: [traefik-dashboard-auth, traefik-dashboard-root]
+          middlewares:
+            traefik-dashboard-root:
+              redirectRegex:
+                regex: ^(https?://[^/]+)/?$$
+                replacement: $${1}/dashboard/
+            traefik-dashboard-auth:
+              basicAuth:
+                users:
+                  - '{{ htpasswd (env "TRAEFIK_DASHBOARD_USER") (env "TRAEFIK_DASHBOARD_PASSWORD") }}'
+        YAML
+        if [ ! -f "$$dir/routes.yml" ]; then
+        cat > "$$dir/routes.yml" <<'YAML'
+        # Your routes. Traefik reloads this file as soon as you save it.
+        # Requests reach Traefik through LitePod: add a domain to this app on
+        # container port 80, then match it here with Host(`...`).
+        #
+        # Example: round-robin across two replicas with active health checks
+        # and sticky sessions.
+        #
+        # http:
+        #   routers:
+        #     shop:
+        #       entryPoints: [web]
+        #       rule: Host(`shop.example.com`)
+        #       service: shop
+        #   services:
+        #     shop:
+        #       loadBalancer:
+        #         servers:
+        #           - url: http://shop-1:3000
+        #           - url: http://shop-2:3000
+        #         healthCheck:
+        #           path: /health
+        #           interval: 10s
+        #           timeout: 3s
+        #         sticky:
+        #           cookie:
+        #             name: shop_lb
+        #
+        # Weighted split (canary) between two services:
+        #
+        #     shop-canary:
+        #       weighted:
+        #         services:
+        #           - name: shop
+        #             weight: 9
+        #           - name: shop-next
+        #             weight: 1
+        #
+        # Backends are reached by service name on LitePod's shared network, or by
+        # any address the server can reach (http://10.0.0.5:8080).
+        YAML
+        fi
+        exec traefik \
+          --global.checkNewVersion=false \
+          --global.sendAnonymousUsage=false \
+          --global.aliasHeadersStrategy=${TRAEFIK_ALIAS_HEADERS_STRATEGY} \
+          --log.level=${TRAEFIK_LOG_LEVEL} \
+          --accessLog=${TRAEFIK_ACCESS_LOG} \
+          --entryPoints.web.address=:80 \
+          --entryPoints.web.forwardedHeaders.trustedIPs=${TRAEFIK_TRUSTED_IPS} \
+          --entryPoints.dashboard.address=:8080 \
+          --entryPoints.ping.address=:8082 \
+          --ping.entryPoint=ping \
+          --api.dashboard=true \
+          --providers.file.directory="$$dir" \
+          --providers.file.watch=true
+    environment:
+      TRAEFIK_DASHBOARD_USER: ${TRAEFIK_DASHBOARD_USER}
+      TRAEFIK_DASHBOARD_PASSWORD: ${TRAEFIK_DASHBOARD_PASSWORD}
+    volumes:
+      - traefik_dynamic:/etc/traefik/dynamic
+    healthcheck:
+      test: ["CMD", "traefik", "healthcheck", "--ping.entryPoint=ping", "--entryPoints.ping.address=:8082"]
+      interval: ${TRAEFIK_HEALTHCHECK_INTERVAL}
+      timeout: ${TRAEFIK_HEALTHCHECK_TIMEOUT}
+      retries: ${TRAEFIK_HEALTHCHECK_RETRIES}
+
+volumes:
+  traefik_dynamic:
