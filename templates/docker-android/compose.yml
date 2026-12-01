@@ -38,8 +38,8 @@ services:
       - docker_android_avd:/home/androidusr/emulator
       - docker_android_adb:/home/androidusr/.android
     stop_grace_period: 30s
-    # Hard cap for the whole container (emulator RAM + QEMU + X/VNC). If the server
-    # runs short, only the emulator is killed instead of the server swapping.
+    # Hard cap for the whole container (emulator RAM + QEMU + X/VNC). If it runs
+    # short, only the emulator is killed instead of the whole server running dry.
     deploy:
       resources:
         limits:
