@@ -44,21 +44,26 @@ template skips that step when the device is already writable, so this rule is re
 
 ## 3. Size it
 
-The emulator reserves the guest RAM set in `EMULATOR_ADDITIONAL_ARGS` (`-memory 2048`, 2 GB) and
-2 CPU cores. **The server needs about `CONTAINER_MEMORY_LIMIT` (4g) of RAM that is actually free**,
-not swap: a guest that gets swapped out stalls the whole server. The cap makes sure that, if memory
-runs out, only the emulator is killed. Raise `-memory` and `CONTAINER_MEMORY_LIMIT` together.
+Android 14 always gets **2.5 GB of guest RAM** (the emulator raises any lower `-memory` to 2560MB),
+and the screen is drawn in software, so the container uses about **3.1 GB** once booted plus
+roughly 2 CPU cores, more while the screen changes. `CONTAINER_MEMORY_LIMIT` (4g) caps it so that,
+if memory runs out, only the emulator is killed. Below 4g it pushes its own memory into swap.
 
-The image is about 3 GB compressed, and each device grows with the apps you install
-(`EMULATOR_DATA_PARTITION`, 4g).
+**The server needs about 4 GB of RAM that is actually free**, not swap. Check `free -g` first: a
+server that has to swap the emulator out slows down every other app and may stop answering SSH.
+
+Higher-resolution profiles use more than the default Nexus 5 (1080x1920): a Galaxy S10 reached
+about 3.7 GB, so raise `CONTAINER_MEMORY_LIMIT` to 5g for one. The image is about 3 GB compressed. The device's `/data` partition is 6 GB and grows
+as you install apps.
 
 # After deploying
 
-The first boot creates the device and takes a few minutes. Open the app's domain, click
-**Connect** and type `VNC_PASSWORD` (shown in the app's environment). The emulator window appears
-once Android has booted.
+Android boots in one or two minutes. Open the app's domain, click **Connect** and type
+`VNC_PASSWORD` (shown in the app's environment). The emulator window appears once Android has
+booted. If a "System UI isn't responding" dialog shows up right after boot, tap **Wait**: the
+software renderer is still catching up.
 
-`EMULATOR_DEVICE` and `EMULATOR_DATA_PARTITION` are only read when the device is created. The device
+`EMULATOR_DEVICE` is only read when the device is created. The device
 lives in the `docker_android_avd` and `docker_android_adb` volumes and survives restarts and
 redeploys. Delete those volumes to start over with a factory-fresh device.
 
