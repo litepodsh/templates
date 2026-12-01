@@ -1,0 +1,29 @@
+[template]
+id          = "convex"
+name        = "Convex"
+description = "Open-source reactive backend: a document database, TypeScript server functions, realtime sync, file storage, scheduling and HTTP actions, with its admin dashboard. Single node on SQLite."
+version     = "3d58575"
+categories  = ["developer-tools", "database"]
+tags        = ["backend", "baas", "realtime", "database", "typescript", "serverless", "firebase-alternative"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "https://raw.githubusercontent.com/get-convex/convex-backend/main/npm-packages/dashboard-self-hosted/public/convex-logo-only.svg"
+website     = "https://www.convex.dev"
+docs        = "https://github.com/get-convex/convex-backend/tree/main/self-hosted"
+source      = "https://github.com/get-convex/convex-backend"
+license     = "FSL-1.1-Apache-2.0"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 6791
+description = "Admin dashboard"
+primary     = true
+
+[[ports]]
+container   = 3210
+description = "Convex API (CONVEX_SELF_HOSTED_URL for the CLI and your app)"
+
+[[ports]]
+container   = 3211
+description = "HTTP actions (your convex/http.ts routes)"

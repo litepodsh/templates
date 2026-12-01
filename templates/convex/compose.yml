@@ -1,0 +1,48 @@
+# Based on upstream convex-backend/self-hosted/docker/docker-compose.yml: the
+# backend (API on 3210, HTTP actions on 3211, SQLite + file storage in one
+# volume) and the dashboard. Convex only publishes commit-SHA tags and
+# `latest`; both images are pinned to the same commit.
+services:
+  convex-backend:
+    image: ghcr.io/convex/convex-backend:3d585751a2de8c9066dc3fc5ac18340c1ef48810
+    restart: unless-stopped
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    expose:
+      - "3210"
+      - "3211"
+    volumes:
+      - convex_data:/convex/data
+    environment:
+      INSTANCE_NAME: ${CONVEX_INSTANCE_NAME}
+      INSTANCE_SECRET: ${CONVEX_INSTANCE_SECRET}
+      CONVEX_CLOUD_ORIGIN: ${CONVEX_CLOUD_ORIGIN}
+      CONVEX_SITE_ORIGIN: ${CONVEX_SITE_ORIGIN}
+      POSTGRES_URL: ${CONVEX_POSTGRES_URL}
+      DISABLE_BEACON: ${CONVEX_DISABLE_BEACON}
+      DISABLE_METRICS_ENDPOINT: ${CONVEX_DISABLE_METRICS_ENDPOINT}
+      DOCUMENT_RETENTION_DELAY: ${CONVEX_DOCUMENT_RETENTION_DELAY}
+      RUST_LOG: ${CONVEX_RUST_LOG}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:3210/version"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  convex-dashboard:
+    image: ghcr.io/convex/convex-dashboard:3d585751a2de8c9066dc3fc5ac18340c1ef48810
+    restart: unless-stopped
+    stop_grace_period: 10s
+    stop_signal: SIGINT
+    depends_on:
+      convex-backend:
+        condition: service_healthy
+    expose:
+      - "6791"
+    environment:
+      # The dashboard runs in the browser, so it needs the backend's public URL.
+      NEXT_PUBLIC_DEPLOYMENT_URL: ${CONVEX_CLOUD_ORIGIN}
+
+volumes:
+  convex_data:
