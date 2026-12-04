@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+// gRPC mirror of the read-only REST API under /api/v1/templates.
+// Same data, filters, feature gates and search rate limit; file contents are
+// plain strings here instead of base64.
+package templates.v1;
+
+service CatalogService {
+  // Without `query`, `category` or `arch`, returns the whole catalog sorted by name.
+  rpc ListTemplates(ListTemplatesRequest) returns (ListTemplatesResponse);
+  rpc GetTemplate(GetTemplateRequest) returns (TemplateDetail);
+}
+
+message ListTemplatesRequest {
+  string query = 1;
+  repeated string category = 2;
+  // `arm64` or `linux/arm64`; ANY must match.
+  repeated string arch = 3;
+  // 0 means no limit; otherwise 1..100.
+  uint32 limit = 4;
+  // Client capabilities: `domain-markers`, `host-network`.
+  repeated string features = 5;
+}
+
+message ListTemplatesResponse {
+  repeated Template templates = 1;
+}
+
+message GetTemplateRequest {
+  string id = 1;
+  repeated string features = 2;
+}
+
+message Port {
+  uint32 container = 1;
+  optional string description = 2;
+  optional bool primary = 3;
+  optional string service = 4;
+}
+
+message Icon {
+  string path = 1;
+  optional string content_type = 2;
+}
+
+message Template {
+  string id = 1;
+  string name = 2;
+  string description = 3;
+  string version = 4;
+  optional string app_version = 5;
+  repeated string categories = 6;
+  repeated string tags = 7;
+  // OCI platforms every image publishes (`linux/amd64`, `linux/arm64`); empty means unknown.
+  repeated string platforms = 8;
+  optional Icon icon = 9;
+  optional string website = 10;
+  optional string docs = 11;
+  optional string source = 12;
+  optional string license = 13;
+  repeated Port ports = 14;
+  bool requires_https = 15;
+  bool url_persisted = 16;
+  string ui = 17;
+}
+
+message File {
+  string filename = 1;
+  string content = 2;
+}
+
+message TemplateDetail {
+  Template template = 1;
+  File manifest = 2;
+  File compose = 3;
+  optional File env = 4;
+  optional File setup = 5;
+}

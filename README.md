@@ -326,6 +326,20 @@ values.
 | `DOMAIN` | — | Public origin of the catalog UI (e.g. `https://templates.litepod.sh`). Baked into API responses as each template's `ui` field. Leave empty in dev to return relative URLs. |
 | `SEARCH_RATE_LIMIT_ALLOWLIST` | `216.250.119.183,litepod.sh` | Additional comma-separated exact client IPs and `Origin` hostnames exempt from search rate limits, e.g. `203.0.113.10,app.example.com` |
 | `DRAGONFLY_URL` | — | Redis-compatible Dragonfly URL for the shared search cache and rate limiter. Required in production for cross-replica behavior. |
+| `GRPC_PORT` | `50051` | Port of the plaintext gRPC `CatalogService` (`proto/templates/v1/catalog.proto`). Put TLS in front of it to expose it publicly. |
+
+## gRPC
+
+Besides REST, the same process serves `templates.v1.CatalogService` over gRPC on `GRPC_PORT`
+(`ListTemplates`, `GetTemplate`), defined in `proto/templates/v1/catalog.proto`. Same data,
+feature gates (`features`) and search rate limit as `/api/v1/templates`; file contents come as plain
+strings instead of base64. `proto/` is read at runtime, so it ships next to `build/` like `templates/`.
+
+```sh
+grpcurl -plaintext -import-path proto -proto templates/v1/catalog.proto \
+  -d '{"arch":["arm64"],"features":["domain-markers","host-network"]}' \
+  localhost:50051 templates.v1.CatalogService/ListTemplates
+```
 
 ## Deploying
 

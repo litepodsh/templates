@@ -30,10 +30,12 @@ COPY --from=build /app/build ./build
 # empty. Baked in here for a self-contained image; to serve a different set
 # without rebuilding, bind-mount over /app/templates and/or set TEMPLATES_DIR.
 COPY templates ./templates
+# The gRPC service loads its .proto at runtime (src/lib/server/grpc.ts).
+COPY proto ./proto
 
 USER bun
 
-EXPOSE 3000
+EXPOSE 3000 50051
 ENV PORT=3000 HOST=0.0.0.0
 
 # Optional runtime config (see README.md "Configuration"), pass with `-e`:
@@ -42,5 +44,6 @@ ENV PORT=3000 HOST=0.0.0.0
 #   DRAGONFLY_URL                 Redis-compatible cache/rate-limiter;
 #                                 the app degrades gracefully without it
 #   TEMPLATES_DIR                 override if templates/ is mounted elsewhere
+#   GRPC_PORT                     gRPC CatalogService port (default 50051)
 
 CMD ["bun", "build/index.js"]

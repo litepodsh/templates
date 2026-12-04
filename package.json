@@ -50,6 +50,8 @@
 		"vite": "^8.0.16"
 	},
 	"dependencies": {
+		"@grpc/grpc-js": "^1.14.7",
+		"@grpc/proto-loader": "^0.8.1",
 		"@scalar/api-reference": "^1.63.0",
 		"fuse.js": "^7.5.0",
 		"marked": "^14.0.0",
