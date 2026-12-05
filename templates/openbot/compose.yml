@@ -1,0 +1,13 @@
+services:
+  openbot:
+    image: ghcr.io/nightly-labs/openbot:0.85.0
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    shm_size: ${OPENBOT_SHM_SIZE}
+    stop_grace_period: ${OPENBOT_STOP_GRACE_PERIOD}
+    volumes:
+      - openbot-data:/data
+
+volumes:
+  openbot-data:

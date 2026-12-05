@@ -1,0 +1,16 @@
+[template]
+id          = "openbot"
+name        = "OpenBot"
+description = "Always-on server for AI agents with persistent workspaces, accessed from OpenBot's web, desktop, and mobile clients."
+version     = "0.85.0"
+categories  = ["ai", "automation"]
+tags        = ["agents", "codex", "claude", "headless"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "https://openbot.run/icon-512x512.png"
+website     = "https://openbot.run/es"
+docs        = "https://github.com/nightly-labs/openbot/blob/main/docs/docker.md"
+source      = "https://github.com/nightly-labs/openbot"
+license     = "PolyForm-Noncommercial-1.0.0"
+
+[files]
+setup = "setup.md"
