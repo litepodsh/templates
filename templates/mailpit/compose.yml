@@ -4,15 +4,23 @@ services:
   mailpit:
     image: docker.io/axllent/mailpit:latest
     restart: unless-stopped
+    # The web UI is reached through the app's domain, so it stays on the
+    # Compose network. SMTP is not HTTP and can't go through the proxy: it is
+    # published on the host so apps in other projects can send to it.
+    expose:
+      - "8025"
     ports:
-      - "${MAILPIT_HTTP_PORT}:8025"
       - "${MAILPIT_SMTP_PORT}:1025"
+    # Uncomment to publish the web UI directly on the host as well.
+    # ports:
+    #   - "${MAILPIT_HTTP_PORT}:8025"
     environment:
       MP_DATABASE: /data/mailpit.db
       MP_MAX_MESSAGES: ${MP_MAX_MESSAGES}
-      MP_SMTP_AUTH_ACCEPT_ANY: ${MP_SMTP_AUTH_ACCEPT_ANY}
       MP_SMTP_AUTH_ALLOW_INSECURE: ${MP_SMTP_AUTH_ALLOW_INSECURE}
       MP_UI_AUTH: ${MP_AUTH_USER}:${MP_AUTH_PASS}
+      # Credentials and MP_SMTP_AUTH_ACCEPT_ANY are mutually exclusive in Mailpit;
+      # never add accept-any here or SMTP refuses to start.
       MP_SMTP_AUTH: ${MP_AUTH_USER}:${MP_AUTH_PASS}
     # Named volume rather than a bind mount so it works rootless.
     volumes:
