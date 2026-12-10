@@ -1,7 +1,15 @@
 # Aptabase
 
 Aptabase has no default account and no passwords: sign-in works through
-email magic links.
+email magic links, or GitHub/Google when `APTABASE_OAUTH_*` is set. The
+session lasts a year and survives restarts (its signing keys live in the
+`aptabase_keys` volume).
+
+To add GitHub sign-in, create an OAuth App at
+<https://github.com/settings/developers> with the callback
+`https://<your-domain>/api/_auth/github/callback`, then set
+`APTABASE_OAUTH_GITHUB_CLIENT_ID` and `APTABASE_OAUTH_GITHUB_CLIENT_SECRET`
+and redeploy. Google works the same with `/api/_auth/google/callback`.
 
 1. Open the app's domain and register with your email.
 2. Without SMTP configured, the activation link is printed to the `aptabase`

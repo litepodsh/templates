@@ -18,6 +18,15 @@ services:
       SMTP_USERNAME: ${APTABASE_SMTP_USERNAME}
       SMTP_PASSWORD: ${APTABASE_SMTP_PASSWORD}
       SMTP_FROM_ADDRESS: ${APTABASE_SMTP_FROM_ADDRESS}
+      OAUTH_GITHUB_CLIENT_ID: ${APTABASE_OAUTH_GITHUB_CLIENT_ID}
+      OAUTH_GITHUB_CLIENT_SECRET: ${APTABASE_OAUTH_GITHUB_CLIENT_SECRET}
+      OAUTH_GOOGLE_CLIENT_ID: ${APTABASE_OAUTH_GOOGLE_CLIENT_ID}
+      OAUTH_GOOGLE_CLIENT_SECRET: ${APTABASE_OAUTH_GOOGLE_CLIENT_SECRET}
+    volumes:
+      # ASP.NET signs the login cookie with keys kept here (the image runs as
+      # root). Without a volume every restart drops them and logs everyone out,
+      # so each visit asks for a new magic link.
+      - aptabase_keys:/root/.aspnet/DataProtection-Keys
     depends_on:
       db:
         condition: service_healthy
@@ -62,6 +71,7 @@ services:
       start_period: 20s
 
 volumes:
+  aptabase_keys:
   aptabase_db_data:
   aptabase_clickhouse_data:
   aptabase_clickhouse_logs:
