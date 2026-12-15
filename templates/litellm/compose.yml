@@ -19,6 +19,9 @@ services:
       PROXY_BASE_URL: ${LITELLM_PROXY_BASE_URL}
       LITELLM_MODE: ${LITELLM_MODE}
       LITELLM_LOG: ${LITELLM_LOG}
+      CHATGPT_TOKEN_DIR: /var/lib/litellm/chatgpt
+    volumes:
+      - litellm_chatgpt_auth:/var/lib/litellm/chatgpt
     healthcheck:
       # /health/liveliness needs no key; the image has python but no curl.
       test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://localhost:4000/health/liveliness')\""]
@@ -44,3 +47,4 @@ services:
 
 volumes:
   litellm_db_data:
+  litellm_chatgpt_auth:

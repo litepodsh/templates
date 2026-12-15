@@ -8,6 +8,24 @@ Open `<this app's URL>/ui` and sign in with `LITELLM_UI_USERNAME` and `LITELLM_U
 
 In the UI go to **Models + Endpoints → Add Model**, pick the provider, paste its API key and choose the models. Keys entered there are encrypted with `LITELLM_SALT_KEY`.
 
+## Optional ChatGPT subscription
+
+Use this only on a private gateway approved for ChatGPT. Every caller with access to a `chatgpt/` model uses the same account and quota. Restrict those models to your own virtual key.
+
+1. Enable device code login in ChatGPT security settings or ask your workspace admin to enable it.
+2. Before adding the model, open the LitePod **Terminal** for the `litellm` service and run this once:
+
+```sh
+umask 077
+chmod 700 "$CHATGPT_TOKEN_DIR"
+python3 -c "from litellm.llms.chatgpt.authenticator import Authenticator; Authenticator().get_access_token()"
+```
+
+3. Open the URL printed in the terminal and enter the temporary code. Keep the terminal open until the command finishes. Never share the code.
+4. Add a model available to your account using the [LiteLLM ChatGPT provider](https://docs.litellm.ai/docs/providers/chatgpt) and the model ID `chatgpt/<model>`. If you already added the model before signing in, restart the proxy.
+
+LiteLLM writes and refreshes `auth.json` in the `litellm_chatgpt_auth` named volume. Keep it writable and protect it like a password. Recreating the container preserves the login. Removing the volume requires signing in again.
+
 ## Call the gateway
 
 Create a virtual key under **Virtual Keys** (or use `LITELLM_MASTER_KEY` for admin tests) and point any OpenAI SDK at this app:
