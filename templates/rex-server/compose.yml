@@ -1,0 +1,16 @@
+services:
+  rex-server:
+    image: docker.io/alpine:3.21
+    restart: unless-stopped
+    command: ["/bin/sh", "/opt/rex/entrypoint.sh"]
+    environment:
+      REX_CHANNEL: ${REX_CHANNEL}
+      REX_SSH_PUBLIC_KEY: ${REX_SSH_PUBLIC_KEY}
+    expose:
+      - "22"
+    volumes:
+      - rex_server_data:/var/lib/rex
+      - ./entrypoint.sh:/opt/rex/entrypoint.sh:ro
+
+volumes:
+  rex_server_data:

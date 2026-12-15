@@ -1,0 +1,20 @@
+[template]
+id          = "rex-server"
+name        = "Rex Server"
+description = "Rex remote terminal server installed on Alpine Linux. SSH key access is required; no unauthenticated listener is exposed."
+version     = "1.0.0"
+categories  = ["developer-tools", "networking"]
+tags        = ["rex", "terminal", "ssh", "remote-access", "superlogical"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "https://www.superlogical.com/favicon.ico"
+website     = "https://www.superlogical.com/rex/"
+docs        = "https://www.superlogical.com/rex/docs/linux/installation"
+source      = "https://www.superlogical.com/rex"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 22
+description = "SSH (key authentication)"
+primary     = true
