@@ -10,10 +10,12 @@
 # consciously — there is no rolling tag worth tracking for a server.
 services:
   duckdb:
-    image: docker.io/duckdb/duckdb:1.5.6
+    image: docker.io/duckdb/duckdb:2.0.1
     # Open the persistent database and start the Quack server, then keep the
-    # CLI alive by leaving stdin open (stdin_open below).
-    command: ["/duckdb", "/data/main.duckdb", "-cmd", "INSTALL quack; LOAD quack; CALL quack_serve('quack:0.0.0.0:9494', allow_other_hostname => true, token => '${DUCKDB_AUTH_TOKEN}');"]
+    # CLI alive by leaving stdin open (stdin_open below). DuckDB 2.0 serves HTTPS
+    # with a self-signed certificate on non-local addresses; disable_ssl keeps
+    # plain HTTP behind LitePod's TLS-terminating proxy.
+    command: ["/duckdb", "/data/main.duckdb", "-cmd", "INSTALL quack; LOAD quack; CALL quack_serve('quack:0.0.0.0:9494', allow_other_hostname => true, disable_ssl => true, token => '${DUCKDB_AUTH_TOKEN}');"]
     restart: unless-stopped
     stdin_open: true
     expose:

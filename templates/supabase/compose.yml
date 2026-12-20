@@ -88,7 +88,7 @@ services:
     volumes: [supabase_kong_config:/var/lib/kong]
 
   auth:
-    image: docker.io/supabase/gotrue:v2.189.0
+    image: docker.io/supabase/gotrue:v2.199.0
     restart: unless-stopped
     depends_on:
       db-bootstrap: { condition: service_completed_successfully }
@@ -121,7 +121,7 @@ services:
       GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: ${MAILER_URLPATHS_EMAIL_CHANGE}
 
   rest:
-    image: docker.io/postgrest/postgrest:v14.12
+    image: docker.io/postgrest/postgrest:v14.18
     restart: unless-stopped
     depends_on:
       db-bootstrap: { condition: service_completed_successfully }
@@ -140,7 +140,7 @@ services:
     command: [postgrest]
 
   meta:
-    image: docker.io/supabase/postgres-meta:v0.96.6
+    image: docker.io/supabase/postgres-meta:v0.100.1
     restart: unless-stopped
     depends_on:
       db-bootstrap: { condition: service_completed_successfully }
@@ -154,7 +154,7 @@ services:
       CRYPTO_KEY: ${PG_META_CRYPTO_KEY}
 
   studio:
-    image: docker.io/supabase/studio:2026.08.03-sha-022b374
+    image: docker.io/supabase/studio:2026.11.30-sha-2135b29
     restart: unless-stopped
     depends_on:
       db-bootstrap: { condition: service_completed_successfully }

@@ -11,13 +11,15 @@ volume, so data and the installed `quack` extension survive restarts.
 
 # Connecting a client
 
-Any DuckDB v1.5.3+ client can talk to the server. Client and server agree on
-the token from `DUCKDB_AUTH_TOKEN`:
+The server runs DuckDB 2.0, so use a DuckDB 2.0+ client: a 1.5 client fails
+with a serialization error. Client and server agree on the token from
+`DUCKDB_AUTH_TOKEN`:
 
 ```sql
 -- Attach once, then query remote tables like local ones.
 ATTACH 'quack:duckdb' AS remote (
-    TOKEN 'your-token'
+    TOKEN 'your-token',
+    DISABLE_SSL true
 );
 FROM remote.query('SELECT 42');
 ```
@@ -25,14 +27,15 @@ FROM remote.query('SELECT 42');
 or statelessly:
 
 ```sql
-FROM quack_query('quack:duckdb', 'SELECT 42', token => 'your-token');
+FROM quack_query('quack:duckdb', 'SELECT 42', token => 'your-token', disable_ssl => true);
 ```
 
-`quack:duckdb` resolves over the Compose network. From a host you published
-port 9494 on, use `quack:localhost:9494` — local URIs use plain HTTP. The
-Quack client negotiates TLS automatically for remote URIs, so once this
-service is behind a reverse proxy with a real hostname, `quack:<hostname>`
-just works.
+`quack:duckdb` resolves over the Compose network. The client assumes HTTPS for
+any host but `localhost`, and the server speaks plain HTTP, so these examples
+turn SSL off. From a host you published port 9494 on, use
+`quack:localhost:9494` — local URIs use plain HTTP. The Quack client
+negotiates TLS automatically for remote URIs, so once this service is behind a
+reverse proxy with a real hostname, `quack:<hostname>` just works.
 
 # Auth and access
 

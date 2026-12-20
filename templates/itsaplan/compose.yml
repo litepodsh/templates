@@ -19,7 +19,7 @@ services:
   # S3-compatible store for issue attachments. The api streams the bytes through
   # itself, so RustFS stays inside the Compose network.
   minio:
-    image: docker.io/rustfs/rustfs:1.0.3
+    image: docker.io/rustfs/rustfs:1.1.0
     restart: unless-stopped
     environment:
       RUSTFS_ACCESS_KEY: ${ITSAPLAN_S3_ACCESS_KEY_ID}
@@ -35,7 +35,7 @@ services:
 
   # One-shot: creates the attachments bucket, then exits.
   minio-init:
-    image: docker.io/rustfs/rustfs:1.0.3
+    image: docker.io/rustfs/rustfs:1.1.0
     restart: "no"
     depends_on:
       minio:
@@ -54,7 +54,7 @@ services:
 
   # One-shot: dumps the database and applies migrations before api, worker and bot start.
   migrate:
-    image: ghcr.io/croffasia/itsaplan-api:1.6.0
+    image: ghcr.io/croffasia/itsaplan-api:2.0.0
     restart: "no"
     command: ["bun", "run", "packages/db/src/migrate.ts"]
     depends_on:
@@ -67,7 +67,7 @@ services:
       - itsaplan_db_backups:/backups
 
   itsaplan-api:
-    image: ghcr.io/croffasia/itsaplan-api:1.6.0
+    image: ghcr.io/croffasia/itsaplan-api:2.0.0
     restart: unless-stopped
     command: ["bun", "run", "apps/api/src/index.ts"]
     depends_on:
@@ -103,7 +103,7 @@ services:
 
   # Webhook and notification delivery, agent schedules and agent runs.
   worker:
-    image: ghcr.io/croffasia/itsaplan-worker:1.6.0
+    image: ghcr.io/croffasia/itsaplan-worker:2.0.0
     restart: unless-stopped
     depends_on:
       postgres:
@@ -124,7 +124,7 @@ services:
 
   # Telegram bot. The token is set in god mode. Keep a single replica.
   bot:
-    image: ghcr.io/croffasia/itsaplan-bot:1.6.0
+    image: ghcr.io/croffasia/itsaplan-bot:2.0.0
     restart: unless-stopped
     depends_on:
       postgres:
@@ -137,7 +137,7 @@ services:
       APP_ENCRYPTION_KEY: ${ITSAPLAN_APP_ENCRYPTION_KEY}
 
   web:
-    image: ghcr.io/croffasia/itsaplan-web:1.6.0
+    image: ghcr.io/croffasia/itsaplan-web:2.0.0
     restart: unless-stopped
     depends_on:
       - itsaplan-api

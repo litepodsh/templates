@@ -2,7 +2,7 @@
 id             = "itsaplan"
 name           = "It's a Plan"
 description    = "Self-hosted project management and issue tracker where AI agents work as teammates, with a REST API, webhooks and MCP."
-version        = "1.6.0"
+version        = "2.0.0"
 categories     = ["project-management", "productivity"]
 tags           = ["issue-tracker", "kanban", "ai-agents", "mcp", "linear-alternative", "postgresql"]
 platforms      = ["linux/amd64", "linux/arm64"]

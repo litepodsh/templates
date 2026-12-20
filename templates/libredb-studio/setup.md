@@ -62,3 +62,9 @@ public domain of the database app.
 ```sh
 podman compose -f templates/libredb-studio/compose.yml down -v
 ```
+
+## Upgrading from 1.3.0
+
+Back up the `libredb_data` volume before you redeploy. From 2.0 on, Studio
+seals stored connection credentials in a new format that 1.3.0 can't read, so
+the backup is the only way back to the old version.
