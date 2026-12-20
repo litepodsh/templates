@@ -2,7 +2,7 @@ services:
   pr-agent:
     # Upstream's github_app, gitlab_webhook and gitea_app tags differ only in their default
     # command, so this one image serves every provider through the command below.
-    image: docker.io/pragent/pr-agent:0.50.0-github_app
+    image: docker.io/pragent/pr-agent:0.51.0-github_app
     restart: unless-stopped
     expose:
       - "3000"

@@ -95,7 +95,7 @@ services:
       - ente-internal
 
   ente-minio-provision:
-    image: docker.io/pgsty/mc:RELEASE.2026-09-16T00-00-00Z
+    image: docker.io/pgsty/mc:RELEASE.2026-12-16T00-00-00Z
     restart: on-failure
     entrypoint:
       - /bin/sh

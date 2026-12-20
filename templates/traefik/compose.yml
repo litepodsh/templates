@@ -10,7 +10,7 @@
 # engine from TRAEFIK_DASHBOARD_USER / TRAEFIK_DASHBOARD_PASSWORD).
 services:
   traefik:
-    image: docker.io/library/traefik:v3.8.0
+    image: docker.io/library/traefik:v3.8.3
     restart: unless-stopped
     expose:
       - "80"

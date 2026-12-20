@@ -74,13 +74,13 @@ x-tempo-config: &tempo-config |
 
 services:
   tempo-config:
-    image: docker.io/library/alpine:3.22
+    image: docker.io/library/alpine:3.25
     environment: { TEMPO_CONFIG_CONTENT: *tempo-config }
     volumes: [tempo_config:/config]
     command: ["/bin/sh", "-ec", "printenv TEMPO_CONFIG_CONTENT > /config/tempo.yaml"]
 
   tempo:
-    image: docker.io/grafana/tempo:3.1.1
+    image: docker.io/grafana/tempo:3.1.2
     restart: unless-stopped
     command: ["-target=all", "-config.file=/etc/tempo.yaml"]
     depends_on:

@@ -1,5 +1,5 @@
-# Image versions match HeyForm's documented self-hosting stack: Percona Server
-# for MongoDB 4.4 and KeyDB (a Redis-compatible drop-in).
+# Image versions follow the stack HeyForm develops against: Percona Server for
+# MongoDB 9.0 and KeyDB (a Redis-compatible drop-in).
 services:
   heyform:
     image: docker.io/heyform/community-edition:latest
@@ -10,10 +10,10 @@ services:
       redis:
         condition: service_healthy
     expose:
-      - "8000"
+      - "9157"
     # Uncomment to publish HeyForm directly on the host instead of only exposing it to the Compose network.
     # ports:
-    #   - "${HEYFORM_PORT}:8000"
+    #   - "${HEYFORM_PORT}:9157"
     environment:
       APP_HOMEPAGE_URL: ${HEYFORM_APP_HOMEPAGE_URL}
       SESSION_KEY: ${HEYFORM_SESSION_KEY}
@@ -25,12 +25,12 @@ services:
       - heyform_assets:/app/static/upload
 
   mongo:
-    image: docker.io/percona/percona-server-mongodb:4.4
+    image: docker.io/percona/percona-server-mongodb:9.0
     restart: unless-stopped
     volumes:
       - heyform_mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongo", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 10s
       timeout: 10s
       retries: 10

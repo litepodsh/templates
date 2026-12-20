@@ -2,7 +2,7 @@
 id          = "garage"
 name        = "Garage"
 description = "Lightweight S3-compatible object storage designed for self-hosting across several machines, with a companion web UI for buckets, keys, and cluster layout."
-version     = "2.0.0"
+version     = "2.6.0"
 categories  = ["storage", "developer-tools"]
 tags        = ["s3", "object-storage", "minio-alternative", "distributed"]
 platforms   = ["linux/amd64", "linux/arm64"]

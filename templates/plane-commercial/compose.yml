@@ -6,7 +6,7 @@
 # AWS_S3_ENDPOINT_URL is a public address rather than `plane-minio:9000`.
 services:
   plane:
-    image: docker.io/makeplane/plane-aio-commercial:v4.0.2
+    image: docker.io/makeplane/plane-aio-commercial:v4.2.1
     restart: unless-stopped
     # The scheme comes from the route, so adding a domain with a certificate
     # switches Plane to https on the next deploy.
@@ -48,7 +48,7 @@ services:
     # than LitePod waits for a new release before giving up on it.
 
   plane-db:
-    image: docker.io/library/postgres:15.19-alpine
+    image: docker.io/library/postgres:15.20-alpine
     restart: unless-stopped
     command: ["postgres", "-c", "max_connections=${PLANE_DB_MAX_CONNECTIONS}"]
     environment:
@@ -64,7 +64,7 @@ services:
       retries: 10
 
   plane-redis:
-    image: docker.io/valkey/valkey:7.2.15-alpine
+    image: docker.io/valkey/valkey:9.2.2-alpine
     restart: unless-stopped
     command: ["sh", "-c", "exec valkey-server --requirepass \"$$REDIS_PASSWORD\""]
     environment:
@@ -79,8 +79,19 @@ services:
       retries: 10
 
   plane-mq:
-    image: docker.io/library/rabbitmq:3.13.7-alpine
+    image: docker.io/library/rabbitmq:4.4.2-alpine
     restart: unless-stopped
+    # Plane's Celery uses transient non-exclusive queues and global QoS, which
+    # RabbitMQ 4 refuses unless both deprecated features are permitted.
+    command:
+      - sh
+      - -c
+      - |
+        printf "%s\n" \
+          "deprecated_features.permit.transient_nonexcl_queues = true" \
+          "deprecated_features.permit.global_qos = true" \
+          > /etc/rabbitmq/conf.d/90-plane.conf
+        exec docker-entrypoint.sh rabbitmq-server
     # RabbitMQ names its data directory after the hostname; a fixed one keeps
     # queues across container recreation.
     hostname: plane-mq
@@ -98,7 +109,7 @@ services:
       start_period: 30s
 
   plane-minio:
-    image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    image: docker.io/pgsty/silo:RELEASE.2026-12-16T00-00-00Z
     restart: unless-stopped
     command: ["server", "/export", "--address", ":9000"]
     environment:
@@ -113,7 +124,7 @@ services:
   # yet on first deploy, so the bucket is created over the internal network.
   # One-shot job: no restart policy, so it stays exited once the bucket exists.
   plane-minio-provision:
-    image: docker.io/pgsty/mc:RELEASE.2026-11-09T00-00-00Z
+    image: docker.io/pgsty/mc:RELEASE.2026-12-16T00-00-00Z
     entrypoint:
       - /bin/sh
       - -c

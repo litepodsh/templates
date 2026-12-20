@@ -5,6 +5,7 @@ description = "Open-source form builder for conversational forms, surveys, quizz
 version     = "latest"
 categories  = ["forms", "productivity"]
 tags        = ["forms", "surveys", "quiz", "mongodb", "keydb"]
+platforms   = ["linux/amd64", "linux/arm64"]
 icon        = "https://github.com/heyform.png"
 website     = "https://heyform.net"
 docs        = "https://docs.heyform.net/open-source/self-hosting"
@@ -15,6 +16,6 @@ license     = "AGPL-3.0"
 setup = "setup.md"
 
 [[ports]]
-container   = 8000
+container   = 9157
 description = "Web UI & API"
 primary     = true

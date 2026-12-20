@@ -2,7 +2,7 @@
 id          = "searxng"
 name        = "SearXNG"
 description = "Privacy-respecting metasearch engine that aggregates results from over 70 search services without tracking or profiling users."
-version     = "2026.10.24-ef0ec03da"
+version     = "2026.12.19-d32e8c0b9"
 categories  = ["search", "privacy"]
 tags        = ["search", "metasearch", "privacy", "python"]
 platforms   = ["linux/amd64", "linux/arm/v7", "linux/arm64"]

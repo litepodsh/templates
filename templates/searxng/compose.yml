@@ -1,6 +1,6 @@
 services:
   searxng:
-    image: docker.io/searxng/searxng:2026.10.24-ef0ec03da
+    image: docker.io/searxng/searxng:2026.12.19-d32e8c0b9
     restart: unless-stopped
     ports:
       - "${SEARXNG_PORT}:8080"

@@ -1,6 +1,6 @@
 services:
   shoutrrr:
-    image: ghcr.io/coollabsio/shoutrrr:1.5
+    image: ghcr.io/coollabsio/shoutrrr:1.6
     restart: unless-stopped
     ports:
       - "${SHOUTRRR_PORT}:8080"

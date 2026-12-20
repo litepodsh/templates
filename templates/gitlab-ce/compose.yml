@@ -1,6 +1,6 @@
 services:
   gitlab:
-    image: docker.io/gitlab/gitlab-ce:19.5.1-ce.0
+    image: docker.io/gitlab/gitlab-ce:19.7.0-ce.0
     restart: unless-stopped
     hostname: ${GITLAB_DOMAIN}
     shm_size: 256m

@@ -2,7 +2,7 @@
 id          = "authentik"
 name        = "authentik"
 description = "Open-source identity provider — SSO with OIDC, SAML, LDAP and proxy auth, flows, MFA and user management."
-version     = "2026.8.3"
+version     = "2026.11.1"
 categories  = ["security"]
 tags        = ["sso", "oidc", "saml", "ldap", "iam", "identity", "mfa"]
 platforms   = ["linux/amd64", "linux/arm64"]

@@ -1,6 +1,6 @@
 services:
   sftpgo:
-    image: docker.io/drakkan/sftpgo:v2.7.5
+    image: docker.io/drakkan/sftpgo:v2.8.0
     restart: unless-stopped
     expose:
       - "2022"

@@ -2,7 +2,7 @@
 id          = "sftpgo"
 name        = "SFTPGo"
 description = "Actively maintained SFTP server with a web admin, user management, and local file storage."
-version     = "2.7.5"
+version     = "2.8.0"
 categories  = ["storage", "developer-tools"]
 tags        = ["sftp", "ssh", "file-transfer", "web-admin"]
 platforms   = ["linux/amd64", "linux/arm/v7", "linux/arm64"]

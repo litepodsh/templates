@@ -2,7 +2,7 @@
 id          = "litellm"
 name        = "LiteLLM Proxy"
 description = "OpenAI-compatible AI gateway for 100+ LLM providers, with virtual keys, budgets, spend tracking, fallbacks and an admin UI, on PostgreSQL."
-version     = "1.111.1"
+version     = "1.114.2"
 categories  = ["ai", "developer-tools"]
 tags        = ["llm", "ai-gateway", "openai", "proxy", "virtual-keys", "spend-tracking"]
 platforms   = ["linux/amd64", "linux/arm64"]

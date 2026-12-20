@@ -1,6 +1,6 @@
 services:
   docker-android:
-    image: docker.io/budtmo/docker-android:emulator_14.0_v3.9.1-p2
+    image: docker.io/budtmo/docker-android:emulator_14.0_v3.9.1-p3
     restart: unless-stopped
     # The emulator is a QEMU/KVM guest: the host must expose /dev/kvm and the
     # (rootless) Podman user must be able to open it. See setup.md.

@@ -3,7 +3,7 @@
 # The store is a local database, so run exactly one replica.
 services:
   maple:
-    image: ghcr.io/mapletechlabs/maple:v0.5.0
+    image: ghcr.io/mapletechlabs/maple:v0.7.1
     restart: unless-stopped
     # Lets the embedded ClickHouse flush and shut down cleanly.
     stop_grace_period: 30s

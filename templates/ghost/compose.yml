@@ -26,7 +26,7 @@ services:
       - db
 
   db:
-    image: docker.io/mysql:8.4.11
+    image: docker.io/mysql:8.4.13
     restart: unless-stopped
     environment:
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}

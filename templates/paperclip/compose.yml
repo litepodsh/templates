@@ -20,7 +20,7 @@ services:
       retries: 30
 
   paperclip:
-    image: ghcr.io/paperclipai/paperclip:2026.1117.0
+    image: ghcr.io/paperclipai/paperclip:2026.1214.0
     restart: unless-stopped
     # Ceiling on processes; the image runs tini as PID 1 to reap agent children.
     pids_limit: 2048

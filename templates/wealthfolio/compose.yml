@@ -1,6 +1,6 @@
 services:
   wealthfolio:
-    image: docker.io/wealthfolio/wealthfolio:3.10.0
+    image: docker.io/wealthfolio/wealthfolio:3.14.0
     restart: unless-stopped
     # The server only reads its login hash from the environment; load the one
     # written by wealthfolio-auth.
@@ -40,7 +40,7 @@ services:
   # Hashes WF_PASSWORD with Argon2id on every start, so changing the password
   # in .env and redeploying takes effect.
   wealthfolio-auth:
-    image: docker.io/library/alpine:3.22
+    image: docker.io/library/alpine:3.25
     environment:
       WF_PASSWORD: ${WF_PASSWORD}
     command:

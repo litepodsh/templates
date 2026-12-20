@@ -1,6 +1,6 @@
 services:
   rex-server:
-    image: docker.io/alpine:3.21
+    image: docker.io/alpine:3.25
     restart: unless-stopped
     command: ["/bin/sh", "/opt/rex/entrypoint.sh"]
     environment:

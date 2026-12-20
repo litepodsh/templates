@@ -1,6 +1,6 @@
 services:
   node:
-    image: quay.io/radicle_garden/radicle-node:1.10.2
+    image: quay.io/radicle_garden/radicle-node:1.10.3
     restart: unless-stopped
     ports:
       - "${RADICLE_P2P_PORT}:8776"

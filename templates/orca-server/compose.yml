@@ -3,7 +3,7 @@ services:
     # Orca publishes no container image, and LitePod's podman-compose can't build a
     # dockerfile_inline, so this installs the upstream release on a plain Ubuntu at startup.
     # Adapted from Dokploy's MIT-licensed orca-server blueprint.
-    image: docker.io/library/ubuntu:24.04
+    image: docker.io/library/ubuntu:26.04
     restart: unless-stopped
     init: true
     shm_size: "1gb"

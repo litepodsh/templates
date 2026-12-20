@@ -2,7 +2,7 @@
 id          = "radicle"
 name        = "Radicle Seed Node"
 description = "Peer-to-peer code forge seed node: replicates Git repositories over the Radicle network and serves them over HTTP."
-version     = "1.10.2"
+version     = "1.10.3"
 categories  = ["developer-tools", "collaboration"]
 tags        = ["git", "forge", "code-hosting", "p2p", "decentralized", "seed-node", "radicle"]
 platforms   = ["linux/amd64", "linux/arm64"]

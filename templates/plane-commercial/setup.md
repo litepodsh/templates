@@ -101,3 +101,11 @@ Invitations and magic links need SMTP. Set it up in `/god-mode/` under Email.
 ## Upload limit
 
 Attachments are limited to 5 MB. Change `PLANE_FILE_SIZE_LIMIT` (in bytes) and redeploy to raise it.
+
+## Upgrading from an older template
+
+The template now uses RabbitMQ 4 and Valkey 9. Valkey reads the old data as is.
+RabbitMQ 4 starts only when every feature flag of the old node is on. Before
+you redeploy, run `rabbitmqctl enable_feature_flag all` in the `plane-mq`
+container. The queue holds only background jobs in progress, so you can also
+remove the `plane_rabbitmq_data` volume instead.

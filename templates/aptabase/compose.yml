@@ -51,7 +51,7 @@ services:
 
   # 26.8 is an LTS line; do not downgrade over an existing data volume.
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:26.8.30.8-alpine
+    image: docker.io/clickhouse/clickhouse-server:26.8.70.13-alpine
     restart: unless-stopped
     environment:
       CLICKHOUSE_USER: ${APTABASE_CLICKHOUSE_USER}

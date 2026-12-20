@@ -2,7 +2,7 @@
 id             = "plane-commercial"
 name           = "Plane Commercial"
 description    = "Self-hosted Plane with the official iOS and Android apps. Free plan for up to 12 users per workspace, with paid plans unlocked by a license key. Closed source."
-version        = "4.0.2"
+version        = "4.2.1"
 categories     = ["productivity", "collaboration"]
 tags           = ["project-management", "issue-tracker", "kanban", "agile", "mobile-app", "jira-alternative", "linear-alternative"]
 platforms      = ["linux/amd64", "linux/arm64"]

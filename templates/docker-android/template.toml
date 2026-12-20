@@ -2,7 +2,7 @@
 id          = "docker-android"
 name        = "Docker-Android"
 description = "Android 14 emulator (KVM) in a container, shown in the browser through noVNC and reachable over ADB for testing and automation."
-version     = "3.9.1-p2"
+version     = "3.9.1-p3"
 categories  = ["developer-tools", "ci-cd"]
 tags        = ["android", "emulator", "kvm", "adb", "appium", "novnc", "mobile", "testing"]
 platforms   = ["linux/amd64"]

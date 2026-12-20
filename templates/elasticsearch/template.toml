@@ -2,7 +2,7 @@
 id          = "elasticsearch"
 name        = "Elasticsearch"
 description = "Distributed search and analytics engine — full-text search, vector search, logs and metrics storage. Single-node configuration."
-version     = "9.5.1"
+version     = "9.6.0"
 categories  = ["database", "developer-tools"]
 tags        = ["search", "analytics", "full-text", "vector-search", "lucene"]
 platforms   = ["linux/amd64", "linux/arm64"]

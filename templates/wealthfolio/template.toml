@@ -2,7 +2,7 @@
 id          = "wealthfolio"
 name        = "Wealthfolio"
 description = "Private investment tracker for portfolios, net worth, dividends and goals across brokers and currencies."
-version     = "3.10.0"
+version     = "3.14.0"
 categories  = ["finance"]
 tags        = ["investments", "portfolio", "net-worth", "dividends", "sqlite", "rust"]
 platforms   = ["linux/amd64", "linux/arm64"]

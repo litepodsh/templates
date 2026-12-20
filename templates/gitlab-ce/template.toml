@@ -2,7 +2,7 @@
 id          = "gitlab-ce"
 name        = "GitLab CE"
 description = "GitLab Community Edition: Git hosting, issues, merge requests and CI/CD in one self-hosted DevOps platform."
-version     = "19.5.1"
+version     = "19.7.0"
 categories  = ["developer-tools", "collaboration"]
 tags        = ["git", "forge", "code-hosting", "ci", "devops", "gitlab"]
 platforms   = ["linux/amd64", "linux/arm64"]

@@ -2,7 +2,7 @@
 id             = "openexecutive"
 name           = "Open Executive"
 description    = "AI virtual executive team: one executive persona backed by eight specialist agents, with company memory, scheduled actions and Slack, email, Google Workspace and Microsoft 365 integrations. Bring your own Anthropic or OpenRouter key."
-version        = "0.7.7"
+version        = "0.8.8"
 categories     = ["ai", "productivity"]
 tags           = ["ai-agents", "executive-assistant", "llm", "claude", "mcp", "chatops", "knowledge-base"]
 platforms      = ["linux/amd64", "linux/arm64"]

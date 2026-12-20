@@ -9,7 +9,7 @@
 # is not safe across processes).
 services:
   openexecutive-api:
-    image: ghcr.io/foreactlabs/openexecutive-api:0.7.7
+    image: ghcr.io/foreactlabs/openexecutive-api:0.8.8
     restart: unless-stopped
     expose:
       - "8000"
@@ -45,7 +45,7 @@ services:
       start_period: 300s
 
   openexecutive-ui:
-    image: ghcr.io/foreactlabs/openexecutive-ui:0.7.7
+    image: ghcr.io/foreactlabs/openexecutive-ui:0.8.8
     restart: unless-stopped
     expose:
       - "3000"

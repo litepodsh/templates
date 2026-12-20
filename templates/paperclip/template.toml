@@ -2,7 +2,7 @@
 id             = "paperclip"
 name           = "Paperclip"
 description    = "Open-source control plane for AI agents at work: org charts, goals, budgets and approvals for teams of Claude Code, Codex, OpenCode and other agents. Runs with its own PostgreSQL."
-version        = "2026.1117.0"
+version        = "2026.1214.0"
 categories     = ["ai", "productivity"]
 tags           = ["ai-agents", "orchestration", "claude-code", "codex", "opencode", "governance", "budgets"]
 platforms      = ["linux/amd64", "linux/arm64"]

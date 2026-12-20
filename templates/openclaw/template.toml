@@ -2,7 +2,7 @@
 id          = "openclaw"
 name        = "OpenClaw"
 description = "Self-hosted personal AI agent gateway for WhatsApp, Telegram, Discord and Slack, with a browser sidecar for web tasks."
-version     = "2026.9.8"
+version     = "2026.12.16"
 categories  = ["ai", "automation"]
 tags        = ["agent", "llm", "chatbot", "whatsapp", "telegram", "discord", "browser"]
 platforms   = ["linux/amd64", "linux/arm64"]

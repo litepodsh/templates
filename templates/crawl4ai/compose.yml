@@ -1,6 +1,6 @@
 services:
   crawl4ai:
-    image: docker.io/unclecode/crawl4ai:0.9.5
+    image: docker.io/unclecode/crawl4ai:0.9.6
     restart: unless-stopped
     ports:
       - "${CRAWL4AI_PORT}:11235"

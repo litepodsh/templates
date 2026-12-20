@@ -2,7 +2,7 @@
 id             = "shoutrrr"
 name           = "Shoutrrr"
 description    = "Open-source alternative to Buffer, Typefully and Hootsuite: write once and schedule posts to X, Bluesky, LinkedIn, Facebook, Instagram, Threads and Discord."
-version        = "1.5"
+version        = "1.6"
 categories     = ["social-media", "marketing"]
 tags           = ["scheduling", "social", "buffer", "hootsuite", "laravel", "php"]
 platforms      = ["linux/amd64", "linux/arm64"]

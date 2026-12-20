@@ -1,6 +1,6 @@
 services:
   plausible:
-    image: ghcr.io/plausible/community-edition:v3.2.1
+    image: ghcr.io/plausible/community-edition:v3.2.2
     restart: unless-stopped
     command: sh -c "/entrypoint.sh db createdb && /entrypoint.sh db migrate && /entrypoint.sh run"
     expose:
@@ -44,7 +44,7 @@ services:
   # Upstream's logs.xml, ipv4-only.xml and low-resources configs are written at
   # start instead of bind-mounted.
   clickhouse:
-    image: docker.io/clickhouse/clickhouse-server:26.8.30.8-alpine
+    image: docker.io/clickhouse/clickhouse-server:26.8.70.13-alpine
     restart: unless-stopped
     entrypoint:
       - sh

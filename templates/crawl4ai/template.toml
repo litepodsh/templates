@@ -2,7 +2,7 @@
 id          = "crawl4ai"
 name        = "Crawl4AI"
 description = "Open-source web crawler and scraper that turns pages into clean, LLM-ready Markdown, with a REST API, playground and MCP endpoint."
-version     = "0.9.5"
+version     = "0.9.6"
 categories  = ["ai", "developer-tools"]
 tags        = ["crawler", "scraping", "markdown", "llm", "rag", "mcp", "playwright"]
 platforms   = ["linux/amd64", "linux/arm64"]

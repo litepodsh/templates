@@ -2,7 +2,7 @@
 id          = "meilisearch"
 name        = "Meilisearch"
 description = "Fast, typo-tolerant search engine with a RESTful API, faceted search and hybrid semantic search for apps and websites."
-version     = "v1.55.0"
+version     = "v1.60.2"
 categories  = ["search", "developer-tools"]
 tags        = ["search", "full-text", "api", "typo-tolerant", "rust"]
 platforms   = ["linux/amd64", "linux/arm64"]

@@ -2,7 +2,7 @@
 id          = "plane-community"
 name        = "Plane Community"
 description = "Open-source project tracker with work items, cycles, modules, pages and intake. Free with unlimited users; an alternative to Jira and Linear. The official mobile app doesn't support this edition."
-version     = "1.4.3"
+version     = "1.5.2"
 categories  = ["productivity", "collaboration"]
 tags        = ["project-management", "issue-tracker", "kanban", "agile", "jira-alternative", "linear-alternative"]
 platforms   = ["linux/amd64", "linux/arm64"]

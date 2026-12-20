@@ -4,7 +4,7 @@
 # `latest`; both images are pinned to the same commit.
 services:
   convex-backend:
-    image: ghcr.io/convex/convex-backend:3d585751a2de8c9066dc3fc5ac18340c1ef48810
+    image: ghcr.io/convex/convex-backend:da1cd0ecfa25c840f639f558a7d09fe4172eb944
     restart: unless-stopped
     stop_grace_period: 10s
     stop_signal: SIGINT
@@ -31,7 +31,7 @@ services:
       start_period: 20s
 
   convex-dashboard:
-    image: ghcr.io/convex/convex-dashboard:3d585751a2de8c9066dc3fc5ac18340c1ef48810
+    image: ghcr.io/convex/convex-dashboard:da1cd0ecfa25c840f639f558a7d09fe4172eb944
     restart: unless-stopped
     stop_grace_period: 10s
     stop_signal: SIGINT

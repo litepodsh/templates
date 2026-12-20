@@ -2,7 +2,7 @@
 # PostgreSQL that stores models, virtual keys, teams and spend logs.
 services:
   litellm:
-    image: ghcr.io/berriai/litellm:v1.111.1
+    image: ghcr.io/berriai/litellm:v1.114.2
     restart: unless-stopped
     depends_on:
       litellm-db:

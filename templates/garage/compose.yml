@@ -37,13 +37,13 @@ x-garage-config: &garage-config |
 
 services:
   garage-config:
-    image: docker.io/library/alpine:3.22
+    image: docker.io/library/alpine:3.25
     environment: { GARAGE_CONFIG_CONTENT: *garage-config }
     volumes: [garage_config:/config]
     command: ["/bin/sh", "-ec", "printenv GARAGE_CONFIG_CONTENT > /config/garage.toml"]
 
   garage:
-    image: docker.io/dxflrs/garage:v2.0.0
+    image: docker.io/dxflrs/garage:v2.6.0
     restart: unless-stopped
     depends_on:
       garage-config: { condition: service_completed_successfully }

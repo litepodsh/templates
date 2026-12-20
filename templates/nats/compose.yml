@@ -1,6 +1,6 @@
 services:
   nats:
-    image: docker.io/library/nats:2.15.0
+    image: docker.io/library/nats:2.15.4
     restart: unless-stopped
     # `-js` enables JetStream; `-sd` stores its streams under the mounted volume.
     # `-m` serves the HTTP monitoring endpoint (/varz, /jsz, /healthz).

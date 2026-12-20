@@ -1,6 +1,6 @@
 services:
   appsmith:
-    image: docker.io/appsmith/appsmith-ce:v2.2
+    image: docker.io/appsmith/appsmith-ce:v2.8.3
     restart: unless-stopped
     expose:
       - "8080"
