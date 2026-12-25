@@ -1,0 +1,22 @@
+[template]
+id          = "artex"
+name        = "ARTEX"
+description = "Autonomous, LLM-driven penetration testing for systems you are authorized to test, with scope rules, approvals and evidence-backed findings."
+version     = "0.7.2"
+categories  = ["security", "ai"]
+tags        = ["pentesting", "security-testing", "ai-agents", "llm", "vulnerability", "docker-in-docker"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "logo.svg"
+website     = "https://github.com/BaaRai/ARTEX"
+docs        = "https://github.com/BaaRai/ARTEX/blob/main/INSTALL.md"
+source      = "https://github.com/BaaRai/ARTEX"
+license     = "AGPL-3.0"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 8787
+service     = "artex"
+description = "Web UI and API"
+primary     = true

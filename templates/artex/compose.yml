@@ -1,0 +1,144 @@
+services:
+  artex:
+    image: ghcr.io/baarai/artex:0.7.2
+    restart: unless-stopped
+    depends_on:
+      artex-postgres:
+        condition: service_healthy
+      artex-runner:
+        condition: service_healthy
+    # The recording proxy on 8788 has no authentication, so it stays unpublished.
+    expose:
+      - "8787"
+    security_opt:
+      - "no-new-privileges:true"
+    environment:
+      ARTEX_PG_HOST: artex-postgres
+      ARTEX_PG_PORT: "5432"
+      ARTEX_PG_USER: ${POSTGRES_USER}
+      ARTEX_PG_PASSWORD: ${POSTGRES_PASSWORD}
+      ARTEX_PG_DBNAME: ${POSTGRES_DB}
+      ARTEX_PG_SSLMODE: disable
+      ARTEX_JWT_KEY_DIR: /app/keys
+      ARTEX_SECRET_KEY: ${ARTEX_SECRET_KEY}
+      ARTEX_TRUSTED_PROXIES: ${ARTEX_TRUSTED_PROXIES}
+      ARTEX_SANDBOX: required
+      ARTEX_RUNNER_URL: http://artex-runner:8789
+      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      ARTEX_LLM_PROVIDER: ${ARTEX_LLM_PROVIDER}
+      ARTEX_LLM_MODEL: ${ARTEX_LLM_MODEL}
+      ARTEX_LLM_BASE_URL: ${ARTEX_LLM_BASE_URL}
+      ARTEX_LLM_PRIVATE_ENDPOINTS: ${ARTEX_LLM_PRIVATE_ENDPOINTS}
+      ARTEX_NOISE_PROFILE: ${ARTEX_NOISE_PROFILE}
+      ARTEX_TASK_BUDGET_TOKENS: ${ARTEX_TASK_BUDGET_TOKENS}
+      ARTEX_TASK_BUDGET_TURNS: ${ARTEX_TASK_BUDGET_TURNS}
+      ARTEX_UPDATE_CHECK: ${ARTEX_UPDATE_CHECK}
+    volumes:
+      - artex_data:/app/data
+      - artex_tasks:/app/data/tasks
+      - artex_audit:/app/data/egress-audit
+      - artex_keys:/app/keys
+
+  artex-runner:
+    image: ghcr.io/baarai/artex-runner:0.7.2
+    restart: unless-stopped
+    depends_on:
+      docker-in-docker:
+        condition: service_healthy
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+    environment:
+      DOCKER_SOCK: /run/artex-docker/docker.sock
+      ARTEX_RUNNER_TOKEN: ${ARTEX_RUNNER_TOKEN}
+      ARTEX_WORKER_IMAGE: ${ARTEX_WORKER_IMAGE}
+      ARTEX_EGRESS_PROXY_IMAGE: ${ARTEX_EGRESS_PROXY_IMAGE}
+      ARTEX_WORKER_MEMORY_MIB: ${ARTEX_WORKER_MEMORY_MIB}
+      # docker-in-docker mounts these volumes at the same paths, so the runner's
+      # own paths are valid bind sources for the task containers.
+      ARTEX_WORKSPACE_ROOT: /app/data/tasks
+      ARTEX_HOST_WORKSPACE_ROOT: /app/data/tasks
+      ARTEX_AUDIT_ROOT: /app/data/egress-audit
+      ARTEX_HOST_AUDIT_ROOT: /app/data/egress-audit
+      # Task containers can't reach the panel's recording proxy from inside
+      # docker-in-docker. Empty means they go straight to the target, still in scope.
+      ARTEX_CAPTURE_UPSTREAM: ""
+    volumes:
+      - docker_socket:/run/artex-docker
+      - artex_tasks:/app/data/tasks
+      - artex_audit:/app/data/egress-audit
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -H \"Authorization: Bearer $$ARTEX_RUNNER_TOKEN\" http://127.0.0.1:8789/v1/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  docker-in-docker:
+    image: docker.io/library/docker:29-dind
+    restart: unless-stopped
+    # Task containers run inside this daemon, isolated from the host's Podman.
+    privileged: true
+    environment:
+      DOCKER_HOST: unix:///run/artex-docker/docker.sock
+      ARTEX_WORKER_IMAGE: ${ARTEX_WORKER_IMAGE}
+      ARTEX_EGRESS_PROXY_IMAGE: ${ARTEX_EGRESS_PROXY_IMAGE}
+    # The runner never pulls, so fetch the task images here on every start.
+    command:
+      - sh
+      - -c
+      - |
+        (
+          until docker info >/dev/null 2>&1; do sleep 1; done
+          for image in "$$ARTEX_WORKER_IMAGE" "$$ARTEX_EGRESS_PROXY_IMAGE"; do
+            until docker image inspect "$$image" >/dev/null 2>&1 || docker pull -q "$$image"; do sleep 10; done
+          done
+          echo "ARTEX task images ready"
+        ) &
+        exec dockerd-entrypoint.sh dockerd -H "$$DOCKER_HOST"
+    volumes:
+      - dind_data:/var/lib/docker
+      - docker_socket:/run/artex-docker
+      - artex_tasks:/app/data/tasks
+      - artex_audit:/app/data/egress-audit
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # Every task container lives inside this daemon, so these limits cap all of them.
+    deploy:
+      resources:
+        limits:
+          cpus: "${TASKS_CPU_LIMIT}"
+          memory: ${TASKS_MEMORY_LIMIT}
+
+  artex-postgres:
+    image: docker.io/library/postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      # ARTEX refuses to start if the database accepts connections without a password.
+      POSTGRES_HOST_AUTH_METHOD: scram-sha-256
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  artex_data:
+  artex_tasks:
+  artex_audit:
+  artex_keys:
+  docker_socket:
+  dind_data:
+  postgres_data:
