@@ -1,0 +1,25 @@
+[template]
+id          = "zoraxy"
+name        = "Zoraxy"
+description = "Reverse proxy and load balancer managed from a web UI, with access rules, redirects, uptime monitoring and plugins."
+version     = "3.3.5"
+categories  = ["networking", "security"]
+tags        = ["reverse-proxy", "load-balancer", "http", "geoip", "access-control", "uptime"]
+platforms   = ["linux/amd64", "linux/arm64"]
+icon        = "logo.png"
+website     = "https://zoraxy.aroz.org"
+docs        = "https://github.com/tobychui/zoraxy/wiki"
+source      = "https://github.com/tobychui/zoraxy"
+license     = "AGPL-3.0"
+
+[files]
+setup = "setup.md"
+
+[[ports]]
+container   = 8000
+description = "Management UI"
+primary     = true
+
+[[ports]]
+container   = 80
+description = "Proxied HTTP traffic"
